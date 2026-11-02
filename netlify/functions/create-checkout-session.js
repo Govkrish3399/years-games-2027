@@ -5,19 +5,17 @@ const allowedOrigins = [
   "https://www.kellysgolftours.com",
 ];
 
+
 exports.handler = async function (event) {
   const origin = event.headers.origin || "";
 
   const headers = {
     "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "https://www.kellysgolftours.com",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type"
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin"
   };
-
-  if (allowedOrigins.includes(origin)) {
-    headers["Access-Control-Allow-Origin"] = origin;
-    headers["Vary"] = "Origin";
-  }
 
   console.log("Request received:", {
     method: event.httpMethod,
@@ -25,14 +23,20 @@ exports.handler = async function (event) {
   });
 
   if (event.httpMethod === "OPTIONS") {
-    return { statusCode: 204, headers, body: "" };
+    return {
+      statusCode: 204,
+      headers,
+      body: ""
+    };
   }
 
-  headers["Access-Control-Allow-Origin"] =
-  "https://www.kellysgolftours.com";
-headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
-headers["Access-Control-Allow-Headers"] = "Content-Type";
-headers["Vary"] = "Origin";
+  if (origin && !allowedOrigins.includes(origin)) {
+    return {
+      statusCode: 403,
+      headers,
+      body: JSON.stringify({ error: "Website not authorised" })
+    };
+  }
   
   if (event.httpMethod !== "POST") {
     return {
