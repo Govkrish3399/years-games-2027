@@ -3,11 +3,11 @@ const Stripe = require("stripe");
 
 const allowedOrigins = [
   "https://www.kellysgolftours.com",
-  "https://kellysgolftours.com"
 ];
 
 exports.handler = async function (event) {
   const origin = event.headers.origin || "";
+  console.log("Request received from:", origin);
   const headers = {
     "Content-Type": "application/json",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
