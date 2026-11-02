@@ -4,24 +4,25 @@ const Stripe = require("stripe");
 const allowedOrigins = [
   "https://www.kellysgolftours.com",
 ];
- 
-  exports.handler = async function (event) {
+
+exports.handler = async function (event) {
   const origin = event.headers.origin || "";
-  console.log("Request received from:", origin);
+
   const headers = {
     "Content-Type": "application/json",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type"
   };
 
+  if (allowedOrigins.includes(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+    headers["Vary"] = "Origin";
+  }
 
-  if (origin && !allowedOrigins.includes(origin)) {
-    return {
-      statusCode: 403,
-      headers,
-      body: JSON.stringify({ error: "Website not authorised" })
-    };
-}
+  console.log("Request received:", {
+    method: event.httpMethod,
+    origin: origin
+  });
 
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers, body: "" };
@@ -34,7 +35,7 @@ const allowedOrigins = [
       body: JSON.stringify({ error: "Website not authorised" })
     };
   }
-
+  
   if (event.httpMethod !== "POST") {
     return {
       statusCode: 405,
