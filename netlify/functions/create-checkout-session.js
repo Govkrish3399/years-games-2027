@@ -4,8 +4,8 @@ const Stripe = require("stripe");
 const allowedOrigins = [
   "https://www.kellysgolftours.com",
 ];
-
-exports.handler = async function (event) {
+ 
+  exports.handler = async function (event) {
   const origin = event.headers.origin || "";
   console.log("Request received from:", origin);
   const headers = {
@@ -13,6 +13,7 @@ exports.handler = async function (event) {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type"
   };
+
 
   if (origin && !allowedOrigins.includes(origin)) {
     return {
