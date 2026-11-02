@@ -1,9 +1,0 @@
-
-{
-  "name": "years-games-2027",
-  "version": "1.0.0",
-  "private": true,
-  "dependencies": {
-    "stripe": "^18.5.0"
-  }
-}
