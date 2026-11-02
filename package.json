@@ -1,0 +1,9 @@
+{
+  "name": "years-games-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kelly's Golf Tours checkout functions",
+  "dependencies": {
+    "stripe": "^17.7.0"
+  }
+}
