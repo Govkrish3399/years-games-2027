@@ -28,13 +28,11 @@ exports.handler = async function (event) {
     return { statusCode: 204, headers, body: "" };
   }
 
-  if (!allowedOrigins.includes(origin)) {
-    return {
-      statusCode: 403,
-      headers,
-      body: JSON.stringify({ error: "Website not authorised" })
-    };
-  }
+  headers["Access-Control-Allow-Origin"] =
+  "https://www.kellysgolftours.com";
+headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
+headers["Access-Control-Allow-Headers"] = "Content-Type";
+headers["Vary"] = "Origin";
   
   if (event.httpMethod !== "POST") {
     return {
