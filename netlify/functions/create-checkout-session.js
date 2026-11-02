@@ -14,10 +14,13 @@ exports.handler = async function (event) {
     "Access-Control-Allow-Headers": "Content-Type"
   };
 
-  if (allowedOrigins.includes(origin)) {
-    headers["Access-Control-Allow-Origin"] = origin;
-    headers["Vary"] = "Origin";
-  }
+  if (origin && !allowedOrigins.includes(origin)) {
+    return {
+      statusCode: 403,
+      headers,
+      body: JSON.stringify({ error: "Website not authorised" })
+    };
+}
 
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers, body: "" };
