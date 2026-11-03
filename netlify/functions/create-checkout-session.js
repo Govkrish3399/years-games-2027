@@ -66,17 +66,20 @@ exports.handler = async function (event) {
     }
 
     if (
-      typeof golfEvent !== "string" ||
-      golfEvent.length < 1 ||
-      golfEvent.length > 100
-    ) {
-      return {
-        statusCode: 400,
-        headers,
-        body: JSON.stringify({ error: "Please select an event." })
-      };
-    }
-
+  membership !== "annual" &&
+  (
+    typeof golfEvent !== "string" ||
+    golfEvent.length < 1 ||
+    golfEvent.length > 100
+  )
+) {
+  return {
+    statusCode: 400,
+    headers,
+    body: JSON.stringify({ error: "Please select an event." })
+  };
+}
+   
     let priceId;
 
   if (membership === "member") {
