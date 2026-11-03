@@ -101,7 +101,7 @@ exports.handler = async function (event) {
     }
 
     const session = await stripe.checkout.sessions.create({
-      mode: "payment",
+      mode: membership === "annual" ? "subscription" : "payment",
       line_items: [{ price: priceId, quantity: number }],
       metadata: {
         golf_event: golfEvent,
