@@ -79,17 +79,19 @@ exports.handler = async function (event) {
 
     let priceId;
 
-    if (membership === "member") {
-      priceId = process.env.STRIPE_MEMBER_PRICE_ID;
-    } else if (membership === "nonmember") {
-      priceId = process.env.STRIPE_NONMEMBER_PRICE_ID;
-    } else {
-      return {
-        statusCode: 400,
-        headers,
-        body: JSON.stringify({ error: "Invalid membership type." })
-      };
-    }
+  if (membership === "member") {
+  priceId = process.env.STRIPE_MEMBER_PRICE_ID;
+} else if (membership === "nonmember") {
+  priceId = process.env.STRIPE_NONMEMBER_PRICE_ID;
+} else if (membership === "annual") {
+  priceId = process.env.STRIPE_ANNUAL_PRICE_ID;
+} else {
+  return {
+    statusCode: 400,
+    headers,
+    body: JSON.stringify({ error: "Invalid membership type." })
+  };
+}
 
     if (!priceId || !process.env.STRIPE_SECRET_KEY) {
       throw new Error("Stripe settings are missing.");
