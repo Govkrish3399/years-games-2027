@@ -31,46 +31,60 @@ Technology Stack
 The website uses several web technologies and cloud-based services to manage its content, forms, registrations and online payments.
 echnology
 
-Purpose
+Netlify Payment Workflow
 
-Webador
+The customer completes the booking form on the Webador website.
 
-Provides the platform for building and publishing the main website.
+JavaScript collects the organiser's details, golfer names, course selection and membership category.
 
-HTML
+The form submits the registration details to Formspree.
 
-Structures the website's booking and membership forms.
+The website sends the payment information to the Netlify serverless function.
 
-CSS
+The Netlify function uses the Stripe API to create a Checkout Session.
 
-Controls the layout, colours, fonts and appearance of the forms.
+The customer is redirected to Stripe's secure checkout page.
 
-JavaScript
+Stripe processes the payment.
 
-Handles form interactions, golfer details, price calculations and submissions.
+Stripe redirects the customer to the relevant success or cancellation page.
 
-Formspree
+Netlify System Architecture
 
-Receives and records booking and membership registration details.
+Customer
+   |
+   v
+Webador Website
+   |
+   v
+HTML / CSS / JavaScript
+   |
+   +------> Formspree
+   |        Registration Records
+   |
+   v
+Netlify Serverless Function
+   |
+   v
+Node.js + Stripe API
+   |
+   v
+Stripe Checkout
+   |
+   v
+Payment Result
+   |
+   v
+Website Success or Cancellation Page
 
-Netlify
-
-Hosts the serverless backend function used in the earlier Stripe checkout implementation.
-
-Node.js
-
-Runs the JavaScript code used by the Netlify function.
-
-Stripe
-
-Processes online payments for golf bookings and annual membership.
-
-GitHub
-
-Stores the project's source code and tracks changes.
 
 
-Member and non-member pricing.
+
+
+
+
+
+
 
 Online payments through Stripe.
 
